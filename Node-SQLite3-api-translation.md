@@ -32,7 +32,7 @@
 
 * `mode` *(可选)*: `sqlite3.OPEN_READONLY`, `sqlite3.OPEN_READWRITE` and `sqlite3.OPEN_CREATE` 中的一个或多个。默认是 `OPEN_READWRITE | OPEN_CREATE`.
 
-* `callback` *(可选)*: 如果提供, 当数据库成功打开或发生错误时将调用回调参数。 第一个参数，当其为`null` 则表示成功打开数据库，或者是打开数据库所产生的错误对象。如果没有回调函数，并且打开数据库发生错误，则数据库对象会触发一个带有错误对象的`error`事件。不管是否有回调函数，如果打开成功，都会触发一个无参数的  `open` 事件，。
+* `callback` *(可选)*: 如果提供, 当数据库成功打开或发生错误时将调用本回调函数。 第一个参数，当其为`null` 则表示成功打开数据库，或者是打开数据库所产生的错误对象。如果没有回调函数，并且打开数据库发生错误，则数据库对象会触发一个带有错误对象的`error`事件。不管是否有回调函数，如果打开成功，都会触发一个无参数的  `open` 事件。
 
 ## sqlite3.verbose()
 
@@ -43,13 +43,13 @@
 # **Database**
 
 ## Database#close([callback])
-Closes the database. 
+关闭数据库. 
 
-* `callback` *(optional)*: If provided, this function will be called when the database was closed successfully or when an error occurred. The first argument is an error object. When it is `null`, closing succeeded. If no callback is provided and an error occurred, an `error` event with the error object as the only parameter will be emitted on the database object. If closing succeeded, a `close` event with no parameters is emitted, regardless of whether a callback was provided or not.
+* `callback` *(optional)*: 如果提供, 当数据库成功打开或发生错误时将调用本回调函数。 第一个参数，当其为`null` 则表示成功关闭数据库，或者是关闭数据库所产生的错误对象。  如果没有回调函数，并且关闭数据库时发生错误，则数据库对象会触发一个带有错误对象的`error`事件。不管是否有回调函数，如果关闭成功，都会触发一个无参数的  `close ` 事件。
 
 ## Database#configure(option, value)
 
-Set a configuration option for the database. Valid options are:
+设置数据库的指定参数 option 为指定值 value . 合法的参数为:
 
 * [Tracing & profiling](https://www.sqlite.org/c3ref/profile.html)
   * trace: provide a function callback as a value. Invoked when an SQL statement executes, with a rendering of the statement text.
@@ -58,7 +58,8 @@ Set a configuration option for the database. Valid options are:
 
 ## Database#run(sql, [param, ...], [callback])
 
-Runs the SQL query with the specified parameters and calls the callback afterwards. It does not retrieve any result data. The function returns the Database object for which it was called to allow for function chaining.
+运行 SQL 语句，可以附带额外参数，并提供回调参数。
+不会返回查询结果。这个函数会返回一个数据库对象用于链式调用。
 
 * `sql`: The SQL query to run. If the SQL query is invalid and a callback was passed to the function, it is called with an error object containing the error message from SQLite. If no callback was passed and preparing fails, an `error` event will be emitted on the underlying Statement object.
 
