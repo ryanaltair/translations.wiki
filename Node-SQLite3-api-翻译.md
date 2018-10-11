@@ -108,10 +108,9 @@ The signature of the callback is `function(err, row) {}`. If the result set is e
 运行 SQL 语句，可带参数，将所有查询结果汇合后进行回调，返回 Database 对象用于链式调用
 参数和 `Database#run` 函数一样, 有以下区别:
 
-The signature of the callback is `function(err, rows) {}`. `rows` is an array. If the result set is empty, it will be an empty array, otherwise it will have an object for each result row which in turn contains the values of that row, like the `Database#get` function.
+回调函数的形式是 `function(err, rows) {}`. `rows`是一个数组. 如果结果为空, 则返回一个空数组, 或者将是一个包含所有查询到结果的对象，类似与 `Database#get`.
 
-Note that it first retrieves all result rows and stores them in memory. For queries that have potentially large result sets, use the `Database#each` function to retrieve all rows or `Database#prepare` followed by multiple `Statement#get` calls to retrieve a previously unknown amount of rows.
-
+注意到第一个参数会将所有结果保存在内存中，对于有可能返回大量查询结果的操作，应当使用`Database#each` 或者通过多个 `Statement#get` 和 `Database#prepare` 组合来应对不预知的大量查询结果。
 
 
 ## Database#each(sql, [param, ...], [callback], [complete])
