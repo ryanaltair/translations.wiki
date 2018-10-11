@@ -49,7 +49,7 @@
 
 ## Database#configure(option, value)
 
-设置数据库的指定参数 option 为指定值 value . 合法的参数为:
+设置数据库的指定参数 option 为指定值 value。合法的参数为:
 
 * [Tracing & profiling](https://www.sqlite.org/c3ref/profile.html)
   * trace: provide a function callback as a value. Invoked when an SQL statement executes, with a rendering of the statement text.
@@ -61,7 +61,7 @@
 运行 SQL 语句，可以附带额外参数，并提供回调参数。
 不会返回查询结果。这个函数会返回一个数据库对象用于链式调用。
 
-* `sql`: The SQL query to run. If the SQL query is invalid and a callback was passed to the function, it is called with an error object containing the error message from SQLite. If no callback was passed and preparing fails, an `error` event will be emitted on the underlying Statement object.
+* `sql`: 需要运行的 SQL 语句. 如果 SQL 语句不合法，且有提供回调函数，则会回调一个包含 SQLite 的错误信息的错误对象。 如果没有提供回调函数，则在发生错误的时候，则下属的 Statement 对象会触发一个 `error` 事件
 
 * `param, ...` *(optional)*: When the SQL statement contains placeholders, you can pass them in here. They will be bound to the statement before it is executed. There are three ways of passing bind parameters: directly in the function's arguments, as an array, and as an object for named parameters. This automatically sanitizes inputs RE: [issue #57](https://github.com/mapbox/node-sqlite3/issues/57). 
 
@@ -91,9 +91,9 @@ In case you want to keep the callback as the 3rd parameter, you should set param
 
   If you use an array or an object to bind parameters, it must be the first value in the bind arguments list. If any other object is before it, an error will be thrown. Additional bind parameters after an array or object will be ignored.
 
-* `callback` *(optional)*: If given, it will be called when an error occurs during any step of the statement preparation or execution, *and* after the query was run. If an error occurred, the first (and only) parameter will be an error object containing the error message. If execution was successful, the first parameter is `null`. The context of the function (the `this` object inside the function) is the statement object. Note that it is not possible to run the statement again because it is automatically finalized after running for the first time. Any subsequent attempts to run the statement again will fail.
+* `callback` *(optional)*: 如果提供, 在语句执行过程中发生错误，会 *在语句执行后* 传递错误到回调参数的第一个参数。 如果一个错误发生 第一个参数将是包含器错误信息的错误对象。 如果执行顺利，第一个对象是  `null`。 回调函数的`this` 对象是一个 statement 对象 注意到 没办法再次执行这个 statement 。statement 只能执行一次
 
-  If execution was successful, the `this` object will contain two properties named `lastID` and `changes` which contain the value of the last inserted row ID and the number of rows affected by this query respectively. Note that `lastID` **only** contains valid information when the query was a successfully completed `INSERT` statement and `changes` **only** contains valid information when the query was a successfully completed `UPDATE` or `DELETE` statement. In all other cases, the content of these properties is inaccurate and should not be used. The `.run()` function is the only query method that sets these two values; all other query methods such as `.all()` or `.get()` don't retrieve these values.
+  如果执行顺利, 则 `this` 对象会包含2个参数`lastID` 和 `changes` which contain the value of the last inserted row ID and the number of rows affected by this query respectively. Note that `lastID` **only** contains valid information when the query was a successfully completed `INSERT` statement and `changes` **only** contains valid information when the query was a successfully completed `UPDATE` or `DELETE` statement. In all other cases, the content of these properties is inaccurate and should not be used. The `.run()` function is the only query method that sets these two values; all other query methods such as `.all()` or `.get()` don't retrieve these values.
 
 
 ## Database#get(sql, [param, ...], [callback])
