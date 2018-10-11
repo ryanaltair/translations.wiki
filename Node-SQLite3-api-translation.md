@@ -26,19 +26,17 @@
 
 ## new sqlite3.Database(filename, [mode], [callback])
 
-Returns a new Database object and automatically opens the database. There is no separate method to open the database.
+返回一个新的数据库对象(Database)并自动打开数据库。没有单独的操作可以打开数据库
 
-* `filename`: Valid values are filenames, `":memory:"` for an anonymous in-memory database and an empty string for an anonymous disk-based database. Anonymous databases are not persisted and when closing the database handle, their contents are lost.
+* `filename` 文件名: 数据库文件所在路径，另外， `":memory:"` 可以在内存中创建一个匿名数据库， 为空字符串则可以在磁盘中创建一个匿数据库 匿名数据库中的数据并不持续，当关闭了数据库，保存的内容也将丢失。
 
-* `mode` *(optional)*: One or more of `sqlite3.OPEN_READONLY`, `sqlite3.OPEN_READWRITE` and `sqlite3.OPEN_CREATE`. The default value is `OPEN_READWRITE | OPEN_CREATE`.
+* `mode` *(可选)*: `sqlite3.OPEN_READONLY`, `sqlite3.OPEN_READWRITE` and `sqlite3.OPEN_CREATE` 中的一个或多个。默认是 `OPEN_READWRITE | OPEN_CREATE`.
 
-* `callback` *(optional)*: If provided, this function will be called when the database was opened successfully or when an error occurred. The first argument is an error object. When it is `null`, opening succeeded. If no callback is provided and an error occurred, an `error` event with the error object as the only parameter will be emitted on the database object. If opening succeeded, an `open` event with no parameters is emitted, regardless of whether a callback was provided or not.
-
-
+* `callback` *(可选)*: 如果提供, 当数据库成功打开或发生错误时将调用回调参数。 第一个参数，当其为`null` 则表示成功打开数据库，或者是打开数据库所产生的错误对象。如果没有回调函数，并且打开数据库发生错误，则数据库对象会触发一个带有错误对象的`error`事件。不管是否有回调函数，如果打开成功，都会触发一个无参数的  `open` 事件，。
 
 ## sqlite3.verbose()
 
-Sets the execution mode to verbose to produce long stack traces. There is no way to reset this. See the wiki page on [debugging](https://github.com/developmentseed/node-sqlite3/wiki/Debugging) for more information.
+设置为详细模式，以便调试. 设置后，没有办法重新更改 查看[debugging](https://github.com/developmentseed/node-sqlite3/wiki/Debugging)获取更多信息
 
 ***
 
