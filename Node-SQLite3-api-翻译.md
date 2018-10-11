@@ -105,7 +105,8 @@ The signature of the callback is `function(err, row) {}`. If the result set is e
 
 ## Database#all(sql, [param, ...], [callback])
 
-Runs the SQL query with the specified parameters and calls the callback with all result rows afterwards. The function returns the Database object to allow for function chaining. The parameters are the same as the `Database#run` function, with the following differences:
+运行 SQL 语句，可带参数，将所有查询结果汇合后进行回调，返回 Database 对象用于链式调用
+参数和 `Database#run` 函数一样, 有以下区别:
 
 The signature of the callback is `function(err, rows) {}`. `rows` is an array. If the result set is empty, it will be an empty array, otherwise it will have an object for each result row which in turn contains the values of that row, like the `Database#get` function.
 
@@ -115,7 +116,7 @@ Note that it first retrieves all result rows and stores them in memory. For quer
 
 ## Database#each(sql, [param, ...], [callback], [complete])
 
-Runs the SQL query with the specified parameters and calls the callback once for each result row. The function returns the Database object to allow for function chaining. The parameters are the same as the `Database#run` function, with the following differences:
+运行 SQL 语句，可带参数，并对每一个查询结果进行回调callback，返回 Database 对象用于链式调用。参数和 `Database#run` 函数一样, 有以下区别:
 
 The signature of the callback is `function(err, row) {}`. If the result set succeeds but is empty, the callback is never called. In all other cases, the callback is called once for every retrieved row. The order of calls correspond exactly to the order of rows in the result set.
 
@@ -123,7 +124,7 @@ After all row callbacks were called, the completion callback will be called if p
 
 If you know that a query only returns a very limited number of rows, it might be more convenient to use `Database#all` to retrieve all rows at once.
 
-There is currently no way to abort execution.
+现在没有办法可以暂停执行.
 
 
 
